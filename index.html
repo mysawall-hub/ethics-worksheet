@@ -3,1166 +3,1125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>5학년 도덕 8단원 소감 쓰기 웹 활동지</title>
-  <!-- Tailwind CSS 로드 -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 한글 가독성이 좋은 Inter & Noto Sans KR 폰트 로드 -->
+  <title>5학년 도덕 2학기 소감문 쓰기 활동지</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     body {
-      font-family: 'Noto Sans KR', 'Inter', sans-serif;
-      background-color: #f1f5f9;
+      margin: 0;
+      padding: 20px 14px 60px;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      opacity: 0.93;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 14px;
       color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
+    }
+
+    .step-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* 학생 정보 입력 */
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #f8fafc;
+    }
+
+    /* 주제 선택 탭 */
+    .topic-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .topic-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .topic-btn {
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 14px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .topic-btn:hover {
+      border-color: #93c5fd;
+      background: #f0f9ff;
+    }
+
+    .topic-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+
+    .topic-btn .unit-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .topic-btn.active .unit-tag {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .topic-btn .topic-name {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .topic-btn .topic-sub {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* 선택된 주제 안내 박스 */
+    .guide-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .question-highlight {
+      background: #ffffff;
+      border-left: 5px solid var(--primary);
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tip-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .tip-panel h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: #0f766e;
+    }
+
+    .tip-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #334155;
+    }
+
+    .tip-panel li {
+      margin-bottom: 4px;
+    }
+
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .chip:hover {
+      background: #dbeafe;
+    }
+
+    .starter-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .starter-box h4 {
+      margin: 0 0 6px;
+      color: #b45309;
+      font-size: 0.92rem;
+    }
+
+    .starter-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 7px 11px;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .starter-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .starter-item:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+
+    /* 개요 표 */
+    .outline-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .outline-table th {
+      width: 145px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 14px 12px;
+      text-align: center;
+      border-bottom: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .outline-table td {
+      padding: 12px;
+      border-bottom: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .outline-table tr:last-child th,
+    .outline-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (max-width: 640px) {
+      .outline-table, .outline-table tbody, .outline-table tr, .outline-table th, .outline-table td {
+        display: block;
+        width: 100%;
+      }
+      .outline-table th {
+        text-align: left;
+        border-right: none;
+        padding: 10px 12px;
+      }
+    }
+
+    .cell-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    textarea, .title-input {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus, .title-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #f8fafc;
+    }
+
+    .title-input {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .helper-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, background-color 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .action-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .char-count {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    .save-status {
+      font-size: 0.84rem;
+      color: #0f766e;
+      font-weight: 700;
+    }
+
+    /* 미리보기 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 1000;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 780px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .preview-img-wrap {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      max-height: 65vh;
+      overflow-y: auto;
+      border: 1px solid #cbd5e1;
+    }
+
+    .preview-img-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body class="min-h-screen pb-28">
-  <!-- 상단 고정/헤더 영역 -->
-  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-30 no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div>
-          <p class="text-xs sm:text-sm font-bold text-indigo-600 tracking-tight">
-            초등 5학년 도덕 8단원 | 8. 우리들의 인공지능 로봇 이야기
-          </p>
-          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-0.5">
-            연극 『R.U.R.』 × 영화 《아이로봇》 감상 소감 쓰기
-          </h1>
-        </div>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="header-badge">5학년 2학기 도덕 · 연극 《R.U.R.》 &amp; 영화 《아이로봇》</div>
+      <h1>우리의 미래와 도덕, 생각 펼치기 글쓰기</h1>
+      <p>2학기 도덕 단원 중 하나를 고르고, 연극과 영화 속 장면을 예로 들어 내 생각을 정리해 봅시다.</p>
+    </div>
 
-        <!-- 자동 저장 상태 및 초기화 버튼 -->
-        <div class="flex items-center justify-between md:justify-end gap-2 sm:gap-3">
-          <div
-            id="save-status"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
-            role="status"
-            aria-live="polite"
-          >
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span id="save-status-text">자동 저장 준비 완료</span>
-          </div>
-
-          <button
-            type="button"
-            id="reset-btn"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 active:scale-95 border border-rose-200 transition cursor-pointer"
-          >
-            초기화
-          </button>
+    <!-- 1. 학생 정보 -->
+    <div class="card">
+      <h2 class="section-title"><span class="step-badge">1단계</span> 내 정보 적기</h2>
+      <div class="student-grid">
+        <div class="input-group">
+          <label for="grade">학년</label>
+          <input type="text" id="grade" value="5" placeholder="5" />
         </div>
-      </div>
-
-      <!-- 인적사항 입력란 (학년, 반, 번호, 이름) -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-4 pt-3 border-t border-slate-100">
-        <div>
-          <label for="input-grade" class="block text-xs font-bold text-slate-600 mb-1">학년</label>
-          <input
-            id="input-grade"
-            type="text"
-            inputmode="numeric"
-            placeholder="예: 5"
-            class="w-full px-3.5 py-2.5 text-base font-medium bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
+        <div class="input-group">
+          <label for="classNum">반</label>
+          <input type="text" id="classNum" placeholder="예: 2" />
         </div>
-        <div>
-          <label for="input-class" class="block text-xs font-bold text-slate-600 mb-1">반</label>
-          <input
-            id="input-class"
-            type="text"
-            inputmode="numeric"
-            placeholder="예: 2"
-            class="w-full px-3.5 py-2.5 text-base font-medium bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
+        <div class="input-group">
+          <label for="studentNum">번호</label>
+          <input type="text" id="studentNum" placeholder="예: 15" />
         </div>
-        <div>
-          <label for="input-number" class="block text-xs font-bold text-slate-600 mb-1">번호</label>
-          <input
-            id="input-number"
-            type="text"
-            inputmode="numeric"
-            placeholder="예: 14"
-            class="w-full px-3.5 py-2.5 text-base font-medium bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-        </div>
-        <div>
-          <label for="input-name" class="block text-xs font-bold text-slate-600 mb-1">이름</label>
-          <input
-            id="input-name"
-            type="text"
-            placeholder="이름 입력"
-            class="w-full px-3.5 py-2.5 text-base font-medium bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
+        <div class="input-group">
+          <label for="studentName">이름</label>
+          <input type="text" id="studentName" placeholder="이름 입력" />
         </div>
       </div>
     </div>
-  </header>
 
-  <!-- 메인 활동지 컨테이너 -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
-    <!-- 안내 메시지 박스 (알림창 alert/confirm 대체용) -->
-    <div
-      id="feedback-banner"
-      class="hidden rounded-2xl px-4 py-3.5 text-sm sm:text-base font-bold border shadow-sm transition-all"
-      role="alert"
-    ></div>
-
-    <!-- 주제 선택 탭 (3가지 주제) -->
-    <section aria-labelledby="topic-section-title" class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-4">
-        <h2 id="topic-section-title" class="text-base sm:text-xl font-extrabold text-slate-900">
-          글쓰기 주제 1가지 선택하기
-        </h2>
-        <span class="text-xs sm:text-sm text-slate-500 font-medium">
-          주제를 누르면 아래 [처음 – 가운데 – 끝] 글감이 자동으로 바뀝니다.
-        </span>
+    <!-- 2. 주제 선택 -->
+    <div class="card">
+      <h2 class="section-title"><span class="step-badge">2단계</span> 글쓰기 주제 고르기 (3가지 중 선택)</h2>
+      <div class="topic-tabs" id="topicTabs">
+        <button type="button" class="topic-btn active" data-topic="0">
+          <span class="unit-tag">주제 1 · 모두에게 인권을</span>
+          <span class="topic-name">편리함 속에서 소중한 권리 지키기</span>
+          <span class="topic-sub">존중 · 권리 · 소중함</span>
+        </button>
+        <button type="button" class="topic-btn" data-topic="1">
+          <span class="unit-tag">주제 2 · 공동체를 정의롭게</span>
+          <span class="topic-name">모두가 안전한 우리 동네·사회 만들기</span>
+          <span class="topic-sub">공정함 · 올바른 규칙 · 정의</span>
+        </button>
+        <button type="button" class="topic-btn" data-topic="2">
+          <span class="unit-tag">주제 3 · 지구의 내일을 심은 우리</span>
+          <span class="topic-name">편리한 기술과 건강한 지구 지키기</span>
+          <span class="topic-sub">자연 보호 · 아껴 쓰기 · 미래 책임</span>
+        </button>
       </div>
 
-      <div id="topic-tabs" class="grid grid-cols-1 md:grid-cols-3 gap-3" role="tablist">
-        <!-- JS로 탭 버튼 렌더링 -->
-      </div>
-
-      <!-- 선택된 주제 요약 배너 -->
-      <div id="selected-topic-banner" class="mt-4 p-4 rounded-xl bg-indigo-50/80 border border-indigo-200">
-        <div id="selected-topic-badge" class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-indigo-600 text-white mb-1.5">
-          주제 1 · 공동체 정의와 규칙
+      <div class="guide-box">
+        <div class="question-highlight" id="coreQuestion"></div>
+        <div class="tips-grid">
+          <div class="tip-panel">
+            <h4>🎬 글감으로 쓸 연극·영화 장면 힌트</h4>
+            <ul id="sceneTips"></ul>
+          </div>
+          <div class="tip-panel">
+            <h4>🔑 단원 속 추천 핵심 단어 (누르면 [처음] 칸에 들어가요)</h4>
+            <div class="keyword-chips" id="keywordChips"></div>
+          </div>
         </div>
-        <p id="selected-topic-question" class="text-base sm:text-lg font-extrabold text-slate-900">
-          AI 로봇에게 꼭 필요한 '규칙과 판단 기준'은 무엇일까?
-        </p>
-        <p id="selected-topic-desc" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
-      </div>
-    </section>
-
-    <!-- 1단계. 처음 - 가운데 - 끝 글감 정리하기 -->
-    <section aria-labelledby="step1-title" class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">STEP 01</span>
-          <h2 id="step1-title" class="text-lg sm:text-2xl font-extrabold text-slate-900">
-            1단계. 처음 – 가운데 – 끝 글감 정리하기
-          </h2>
+        <div class="starter-box">
+          <h4>✏️ 첫 문장이 막막할 때 눌러 보세요 (누르면 [처음] 칸에 자동으로 들어가요)</h4>
+          <div id="starterList"></div>
         </div>
-
-        <button
-          type="button"
-          id="fill-draft-btn"
-          class="no-print w-full sm:w-auto px-4 py-3 rounded-xl text-sm sm:text-base font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 active:scale-95 border border-indigo-200 transition cursor-pointer"
-        >
-          글감 메모를 바탕으로 초안 자동 채우기
-        </button>
       </div>
+    </div>
 
-      <div id="outline-cards" class="space-y-4">
-        <!-- JS로 처음 / 가운데 / 끝 카드 렌더링 -->
+    <!-- 3. 개요 표 -->
+    <div class="card">
+      <h2 class="section-title"><span class="step-badge">3단계</span> [처음 – 가운데 – 끝] 글의 개요 짜기</h2>
+      <table class="outline-table">
+        <tbody>
+          <tr>
+            <th>처음<br /><span style="font-size:0.8rem; color:#2563eb;">(단원 핵심 단어)</span></th>
+            <td>
+              <div class="cell-hint">선택한 단원과 관련된 핵심 단어를 넣고, 왜 중요한지 자연스럽게 첫 문장을 열어 보세요.</div>
+              <textarea id="outlineStart" rows="3" placeholder="예: 모든 사람이 행복하게 살아가기 위해 가장 먼저 지켜야 할 가치는 바로 '존중'입니다."></textarea>
+            </td>
+          </tr>
+          <tr>
+            <th>가운데<br /><span style="font-size:0.8rem; color:#0f766e;">(연극·영화 장면)</span></th>
+            <td>
+              <div class="cell-hint">핵심 질문에 대한 내 생각을 적고, 연극 《R.U.R.》이나 영화 《아이로봇》 속 장면을 예로 들어 설명해 보세요.</div>
+              <textarea id="outlineMiddle" rows="4" placeholder="예: 연극 《R.U.R.》에서 사람들이 로봇을 고장 나면 버리는 물건처럼 함부로 대하는 장면을 보며..."></textarea>
+            </td>
+          </tr>
+          <tr>
+            <th>끝<br /><span style="font-size:0.8rem; color:#b45309;">(깨달음과 다짐)</span></th>
+            <td>
+              <div class="cell-hint">작품을 통해 새롭게 깨달은 점과 앞으로 내가 생활 속에서 실천할 다짐을 적어 보세요.</div>
+              <textarea id="outlineEnd" rows="3" placeholder="예: 이번 활동으로 편리함보다 서로를 존중하는 마음이 더 중요하다는 것을 깨달았습니다. 앞으로 나는..."></textarea>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="helper-bar">
+        <span class="save-status" id="saveStatus">자동 저장 준비 완료</span>
+        <button type="button" class="btn btn-outline" id="fillDraftBtn">⬇️ 위 개요 내용을 아래 글쓰기 칸으로 옮기기</button>
       </div>
-    </section>
+    </div>
 
-    <!-- 2단계. 나의 생각과 소감 글로 쓰기 -->
-    <section aria-labelledby="step2-title" class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">STEP 02</span>
-          <h2 id="step2-title" class="text-lg sm:text-2xl font-extrabold text-slate-900">
-            2단계. 나의 생각과 소감 글로 쓰기
-          </h2>
-        </div>
-        <span id="char-count" class="text-xs sm:text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
-          0자
-        </span>
-      </div>
+    <!-- 4. 완성된 글쓰기 칸 -->
+    <div class="card">
+      <h2 class="section-title"><span class="step-badge">4단계</span> 내 생각 글로 완성하기</h2>
+      <input type="text" id="essayTitle" class="title-input" placeholder="글의 제목을 멋지게 지어 보세요" />
+      <textarea id="essayBody" rows="10" placeholder="위에서 짠 [처음 - 가운데 - 끝] 개요를 바탕으로 한 편의 자연스러운 글로 다듬어 적어 보세요."></textarea>
+      <div class="char-count" id="charCount">공백 포함 0자</div>
 
-      <div>
-        <label for="essay-title" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-2">
-          글 제목
-        </label>
-        <input
-          id="essay-title"
-          type="text"
-          placeholder="내 생각을 담은 멋진 제목을 적어 보세요."
-          class="w-full px-4 py-3 text-base sm:text-lg font-bold bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        />
-      </div>
-
-      <div>
-        <label for="essay-body" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-2">
-          소감문 본문
-        </label>
-        <textarea
-          id="essay-body"
-          rows="11"
-          placeholder="처음 – 가운데 – 끝 메모를 떠올리며 연극 『R.U.R.』과 영화 《아이로봇》 요약 영상을 보고 느낀 점과 나의 다짐을 써 봅시다."
-          class="w-full px-4 py-3.5 text-base sm:text-lg leading-8 bg-slate-50 border border-slate-300 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        ></textarea>
-      </div>
-    </section>
-  </main>
-
-  <!-- 하단 제출 및 공유 액션 바 -->
-  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-      <p class="hidden lg:block text-xs font-medium text-slate-500">
-        작성한 내용은 브라우저에 자동 저장됩니다. [미리보기]에서 확인하거나 [그림 파일로 저장]으로 PNG 이미지를 내려받으세요.
-      </p>
-
-      <div class="grid grid-cols-3 sm:flex items-center gap-2 sm:gap-2.5 sm:ml-auto">
-        <button
-          type="button"
-          id="copy-all-btn"
-          class="px-3 sm:px-4 py-3 rounded-xl text-xs sm:text-base font-extrabold text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 border border-slate-300 transition cursor-pointer"
-        >
-          작성 내용 복사하기
-        </button>
-        <button
-          type="button"
-          id="preview-btn"
-          class="px-3 sm:px-4 py-3 rounded-xl text-xs sm:text-base font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 active:scale-95 border border-indigo-200 transition cursor-pointer"
-        >
-          미리보기
-        </button>
-        <button
-          type="button"
-          id="save-png-btn"
-          class="px-3.5 sm:px-5 py-3 rounded-xl text-xs sm:text-base font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 shadow-sm transition cursor-pointer"
-        >
-          그림 파일로 저장
-        </button>
+      <div class="action-footer">
+        <button type="button" class="btn btn-danger" id="resetBtn">새로 쓰기</button>
+        <button type="button" class="btn btn-secondary" id="previewBtn">👀 미리보기</button>
+        <button type="button" class="btn btn-primary" id="downloadBtn">🖼️ 그림 파일로 저장하기</button>
       </div>
     </div>
   </div>
 
   <!-- 미리보기 모달 -->
-  <div
-    id="preview-modal"
-    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="preview-modal-title"
-  >
-    <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-        <h3 id="preview-modal-title" class="text-lg sm:text-xl font-extrabold text-slate-900">
-          완성 활동지 미리보기
-        </h3>
-        <button
-          type="button"
-          id="close-preview-btn"
-          class="px-3.5 py-1.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-200 transition cursor-pointer"
-        >
-          닫기
-        </button>
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🖼️ 저장될 활동지 그림 미리보기</h3>
+        <button type="button" class="btn btn-secondary" id="closeModalBtn" style="padding:8px 14px;">닫기</button>
       </div>
-
-      <div id="preview-content" class="p-5 sm:p-8 overflow-y-auto space-y-5 text-slate-800 bg-slate-100/60">
-        <!-- JS로 미리보기 내용 채움 -->
+      <div class="preview-img-wrap">
+        <img id="previewImage" alt="활동지 미리보기" />
       </div>
-
-      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-end gap-2.5">
-        <button
-          type="button"
-          id="modal-copy-btn"
-          class="px-4 py-2.5 rounded-xl text-sm font-extrabold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition cursor-pointer"
-        >
-          작성 내용 복사하기
-        </button>
-        <button
-          type="button"
-          id="modal-save-png-btn"
-          class="px-5 py-2.5 rounded-xl text-sm font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 transition cursor-pointer"
-        >
-          그림 파일로 저장(PNG)
-        </button>
+      <div class="action-footer">
+        <button type="button" class="btn btn-primary" id="modalDownloadBtn">🖼️ 이 그림 파일로 저장하기</button>
       </div>
     </div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
-    // 3가지 주제 및 각 주제별 처음 - 가운데 - 끝 글감 데이터
     const TOPICS = [
       {
-        id: 'topic1',
-        shortTitle: '주제 1',
-        category: '공동체 정의와 규칙',
-        question: "AI 로봇에게 꼭 필요한 '규칙과 판단 기준'은 무엇일까?",
-        desc: "연극에서 로봇이 명령을 거부하거나 통제를 벗어나던 상황과, 영화 《아이로봇》에서 로봇 원칙이나 중앙 AI '비키'의 판단이 충돌하던 장면을 떠올리며 안전하고 정의로운 규칙을 생각해 봅시다.",
-        guides: {
-          beginning: {
-            label: '처음 (동기 · 문제 제기)',
-            placeholder: '예: 연극에서 규칙이 없어 위험했던 장면과 영화에서 느낀 의문, 공정한 규칙이 필요한 까닭을 짧게 적어 보세요.',
-            prompts: [
-              '연극에서 로봇이 통제를 벗어나거나 규칙이 없어 위험했던 장면 떠올리기',
-              "영화 《아이로봇》에서 생존 확률 계산이나 로봇 원칙과 관련된 장면에서 느낀 의문 적기",
-              'AI 로봇이 많아질수록 우리에게 왜 공정하고 안전한 규칙이 필요한지 한 줄로 말하기',
-            ],
-          },
-          middle: {
-            label: '가운데 (생각 펼치기 · 근거 찾기)',
-            placeholder: '예: 위험할 수 있는 사례, 내가 만든 AI 안전 규칙 1~2가지, 가장 먼저 지켜야 할 기준을 적어 보세요.',
-            prompts: [
-              '로봇이 편리함만 주려다 사람의 안전·인권·평화를 해칠 수 있는 위험 사례 생각하기',
-              "로봇이 지켜야 할 나만의 'AI 안전 규칙 1~2가지' 정하기 (예: 생명과 존엄성 해치지 않기, 위험한 명령 거부하기)",
-              '"만약 내가 AI 규칙을 만드는 사람이라면 어떤 기준을 가장 먼저 넣을까?" 답해 보기',
-            ],
-          },
-          ending: {
-            label: '끝 (마무리 · 다짐)',
-            placeholder: '예: 규칙과 책임이 함께할 때 AI가 좋은 도구가 된다는 깨달음과 나의 약속을 적어 보세요.',
-            prompts: [
-              '규칙과 책임이 함께할 때 AI 기술이 진짜 도움이 된다는 깨달음 정리하기',
-              '앞으로 AI를 사용할 때 내가 지킬 작은 약속 다짐하기',
-            ],
-          },
-        },
+        unit: "주제 1 · 모두에게 인권을",
+        title: "편리함 속에서 소중한 권리 지키기",
+        question: "핵심 질문: 우리가 더 편해지려고 누군가의 소중한 마음이나 권리를 함부로 대하고 있지는 않을까요? 꼭 지켜 주어야 할 '존중의 기준'은 무엇일까요?",
+        scenes: [
+          "연극 《R.U.R.》: 로봇을 고장 나면 버리는 물건처럼 함부로 부린 인간들의 모습과, 서로 마음을 나눈 프림스·헬레나",
+          "영화 《아이로봇》: '많은 사람을 구하려고 몇 명은 희생해도 된다'고 판단한 VIKI와, 써니를 소중한 존재로 인정한 스프너 형사"
+        ],
+        keywords: ["존중", "권리", "소중함", "마음", "배려", "차별 없는 태도"],
+        starters: [
+          "여러분은 우리 삶에서 '존중'이 사라진다면 어떤 세상이 될지 생각해 본 적이 있나요?",
+          "모든 사람이 행복하게 살아가기 위해 가장 먼저 지켜야 할 가치는 바로 '권리'와 '존중'입니다.",
+          "요즘 AI와 로봇 기술이 빠르게 발전하면서, 편리함 속에서 누군가의 '마음'과 '권리'를 놓치기 쉬워졌습니다."
+        ]
       },
       {
-        id: 'topic2',
-        shortTitle: '주제 2',
-        category: '인권 존중과 지구 환경',
-        question: "편리한 AI 기술이 가져온 '인권과 지구 환경'의 경고",
-        desc: "연극 1막의 일자리·차별 문제와 3막의 전력·탄소·물 사용·전자 쓰레기 문제를 떠올리며, 기술의 편리함과 우리 삶의 균형을 돌아봅시다.",
-        guides: {
-          beginning: {
-            label: '처음 (동기 · 문제 제기)',
-            placeholder: '예: 로봇 대량 생산 뒤편의 문제와 "편리한 기술이 늘어나면 모두가 행복할까?"에 대한 생각을 적어 보세요.',
-            prompts: [
-              '연극에서 로봇 대량 생산이 화려해 보였지만, 뒤에서는 어떤 문제가 생겼는지 떠올리기',
-              '"편리한 기술이 늘어나면 모두가 똑같이 행복해질까?"라는 질문에 내 생각 적어 보기',
-            ],
-          },
-          middle: {
-            label: '가운데 (생각 펼치기 · 근거 찾기)',
-            placeholder: '예: 일자리·차별 문제 해결 방법, 가장 걱정되는 환경 문제(전력·탄소·물·전자쓰레기)와 이유를 적어 보세요.',
-            prompts: [
-              '[인권·차별] 일자리를 잃는 사람이나 기술에서 소외되는 사람이 생기지 않으려면 어떻게 해야 할지 생각하기',
-              '[환경] AI와 로봇을 만들고 돌리는 과정에서 늘어나는 전력, 탄소, 물 사용, 전자 쓰레기 문제 중 가장 마음에 걸리는 것 고르기',
-              '연극 속 인간들이 왜 경고를 놓쳤는지 나름의 이유 적어 보기',
-            ],
-          },
-          ending: {
-            label: '끝 (마무리 · 다짐)',
-            placeholder: '예: 편리함보다 소중한 인권과 지구 건강에 대한 생각, 실천할 녹색 AI·배려 태도를 적어 보세요.',
-            prompts: [
-              '편리함보다 소중한 인권과 지구의 건강에 대한 내 생각 정리하기',
-              "교실이나 일상에서 실천할 수 있는 '녹색 AI · 배려하는 태도' 한 가지 다짐하기",
-            ],
-          },
-        },
+        unit: "주제 2 · 공동체를 정의롭게",
+        title: "모두가 안전한 우리 동네·사회 만들기",
+        question: "핵심 질문: 정해진 규칙을 무조건 따르기만 하는 것과, 진짜 '정의롭고 공정하게' 행동하는 것은 무엇이 다를까요? 모두가 안전하게 살려면 어떤 규칙이 필요할까요?",
+        scenes: [
+          "영화 《아이로봇》: 살 확률만 계산해 어린아이 대신 어른을 먼저 구한 로봇의 선택과, 진실을 밝히려 끝까지 행동한 스프너 형사",
+          "연극 《R.U.R.》: 안전장치와 올바른 규칙 없이 이익과 명령만 강요하다가 결국 공동체 전체가 위험에 빠진 공장 모습"
+        ],
+        keywords: ["공정함", "올바른 규칙", "정의", "안전", "책임", "판단"],
+        starters: [
+          "정해진 '규칙'대로만 움직이는 세상이 정말 안전하고 공정한 세상일까요?",
+          "우리 공동체를 안전하고 따뜻하게 만드는 힘은 올바른 '정의'에서 나옵니다.",
+          "겉으로 보기엔 똑똑해 보이는 판단이라도, 그 안에 '공정함'이 빠져 있다면 큰 문제가 생길 수 있습니다."
+        ]
       },
       {
-        id: 'topic3',
-        shortTitle: '주제 3',
-        category: '미래 사회와 인간의 태도',
-        question: '인간과 로봇이 함께 살아갈 미래, 우리는 어떤 태도를 가져야 할까?',
-        desc: "연극 4막에서 제조 공식이 사라진 뒤 서로를 아끼며 감정의 싹을 틔운 프림스와 로봇 헬레나, 그리고 영화 《아이로봇》 속 '써니'와 스푸너 형사의 변화를 통해 미래 태도를 생각해 봅시다.",
-        guides: {
-          beginning: {
-            label: '처음 (동기 · 문제 제기)',
-            placeholder: '예: 연극 마지막 장면에서 인상 깊었던 순간과 영화 요약 영상 속 스푸너·써니를 보며 든 생각을 적어 보세요.',
-            prompts: [
-              '연극 마지막 장면(인간 멸망, 제조 공식 소실, 프림스와 로봇 헬레나의 선택)에서 가장 기억에 남는 순간 적기',
-              '영화 《아이로봇》 요약 영상에서 로봇을 불신하던 스푸너나 써니의 모습을 보며 든 생각 떠올리기',
-            ],
-          },
-          middle: {
-            label: '가운데 (생각 펼치기 · 근거 찾기)',
-            placeholder: '예: 감성·자유의지를 보이는 로봇에 대한 생각, 알퀴스트와 해설자의 메시지, 인간만이 지닐 수 있는 힘을 적어 보세요.',
-            prompts: [
-              '로봇에게 감성이나 자유의지 같은 모습이 보일 때 "기계일까, 새로운 존재일까?" 내 생각 적기',
-              '연극 4막에서 알퀴스트와 해설자가 관객인 우리에게 남긴 메시지를 내 말로 풀어쓰기',
-              'AI와 함께 살아갈 미래 사회에서 인간만이 지닐 수 있는 힘(공감, 배려, 책임, 선택)은 무엇일지 고르기',
-            ],
-          },
-          ending: {
-            label: '끝 (마무리 · 다짐)',
-            placeholder: '예: 연극과 영화 요약을 모두 본 뒤 달라진 나의 시선 한 문장과 미래 시민으로서의 다짐을 적어 보세요.',
-            prompts: [
-              '연극과 영화 요약을 모두 본 뒤 달라진 나의 시선 한 문장으로 정리하기',
-              '미래의 시민으로서 AI 시대를 맞이하는 나의 다짐 쓰기',
-            ],
-          },
-        },
-      },
+        unit: "주제 3 · 지구의 내일을 심은 우리",
+        title: "편리한 기술과 건강한 지구 지키기",
+        question: "핵심 질문: 로봇과 AI가 많아져 생활이 편리해질수록, 우리 지구의 자연과 환경에는 어떤 일이 생길까요? 지구의 내일을 지키기 위해 우리는 무엇을 아끼고 조심해야 할까요?",
+        scenes: [
+          "영화 《아이로봇》: 낡고 쓸모없어진 수많은 로봇이 산처럼 버려진 거대한 폐기장과 자원 소비의 그림자",
+          "연극 《R.U.R.》: 끝없는 욕심으로 물건을 만들어 내다 자연과 삶의 본래 의미를 잃어버린 인간 사회"
+        ],
+        keywords: ["자연 보호", "아껴 쓰기", "생태계", "미래 책임", "공존", "지구 사랑"],
+        starters: [
+          "생활이 편리해질수록 우리가 꼭 지켜야 할 '자연'과 '책임'은 어디로 가고 있을까요?",
+          "지구의 내일을 지키는 일은 거창한 것이 아니라, 오늘 우리가 자연을 대하는 '책임감'에서 시작됩니다.",
+          "새로운 물건과 편리한 기기가 늘어날수록, 지구의 '환경'은 그만큼 아파하고 있습니다."
+        ]
+      }
     ];
 
-    const STORAGE_KEY = 'grade5_ethics_unit8_ai_worksheet_v1';
+    let currentTopicIndex = 0;
+    const STORAGE_KEY = "grade5_ethics_sem2_worksheet_v1";
 
-    // 초기 상태 객체
-    const defaultState = {
-      grade: '',
-      classNum: '',
-      number: '',
-      name: '',
-      selectedTopicId: 'topic1',
-      memos: {
-        topic1: { beginning: '', middle: '', ending: '' },
-        topic2: { beginning: '', middle: '', ending: '' },
-        topic3: { beginning: '', middle: '', ending: '' },
-      },
-      essayTitle: '',
-      essayBody: '',
-    };
-
-    let state = structuredClone(defaultState);
-    let resetConfirmPending = false;
-    let resetConfirmTimer = null;
-
-    // DOM 요소 참조
     const els = {
-      grade: document.getElementById('input-grade'),
-      classNum: document.getElementById('input-class'),
-      number: document.getElementById('input-number'),
-      name: document.getElementById('input-name'),
-      topicTabs: document.getElementById('topic-tabs'),
-      topicBadge: document.getElementById('selected-topic-badge'),
-      topicQuestion: document.getElementById('selected-topic-question'),
-      topicDesc: document.getElementById('selected-topic-desc'),
-      outlineCards: document.getElementById('outline-cards'),
-      essayTitle: document.getElementById('essay-title'),
-      essayBody: document.getElementById('essay-body'),
-      charCount: document.getElementById('char-count'),
-      saveStatusText: document.getElementById('save-status-text'),
-      feedbackBanner: document.getElementById('feedback-banner'),
-      resetBtn: document.getElementById('reset-btn'),
-      fillDraftBtn: document.getElementById('fill-draft-btn'),
-      copyAllBtn: document.getElementById('copy-all-btn'),
-      previewBtn: document.getElementById('preview-btn'),
-      savePngBtn: document.getElementById('save-png-btn'),
-      previewModal: document.getElementById('preview-modal'),
-      previewContent: document.getElementById('preview-content'),
-      closePreviewBtn: document.getElementById('close-preview-btn'),
-      modalCopyBtn: document.getElementById('modal-copy-btn'),
-      modalSavePngBtn: document.getElementById('modal-save-png-btn'),
+      grade: document.getElementById("grade"),
+      classNum: document.getElementById("classNum"),
+      studentNum: document.getElementById("studentNum"),
+      studentName: document.getElementById("studentName"),
+      topicTabs: document.getElementById("topicTabs"),
+      coreQuestion: document.getElementById("coreQuestion"),
+      sceneTips: document.getElementById("sceneTips"),
+      keywordChips: document.getElementById("keywordChips"),
+      starterList: document.getElementById("starterList"),
+      outlineStart: document.getElementById("outlineStart"),
+      outlineMiddle: document.getElementById("outlineMiddle"),
+      outlineEnd: document.getElementById("outlineEnd"),
+      essayTitle: document.getElementById("essayTitle"),
+      essayBody: document.getElementById("essayBody"),
+      charCount: document.getElementById("charCount"),
+      saveStatus: document.getElementById("saveStatus"),
+      fillDraftBtn: document.getElementById("fillDraftBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      previewBtn: document.getElementById("previewBtn"),
+      downloadBtn: document.getElementById("downloadBtn"),
+      previewModal: document.getElementById("previewModal"),
+      previewImage: document.getElementById("previewImage"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      modalDownloadBtn: document.getElementById("modalDownloadBtn"),
+      toast: document.getElementById("toast")
     };
 
-    // 안내 배너 표시 함수
-    function showBanner(message, type = 'info') {
-      const banner = els.feedbackBanner;
-      banner.classList.remove(
-        'hidden',
-        'bg-emerald-50',
-        'text-emerald-800',
-        'border-emerald-300',
-        'bg-amber-50',
-        'text-amber-800',
-        'border-amber-300',
-        'bg-indigo-50',
-        'text-indigo-800',
-        'border-indigo-300'
-      );
-
-      if (type === 'success') {
-        banner.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-300');
-      } else if (type === 'warn') {
-        banner.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
-      } else {
-        banner.classList.add('bg-indigo-50', 'text-indigo-800', 'border-indigo-300');
-      }
-
-      banner.textContent = message;
-      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      setTimeout(() => els.toast.classList.remove("show"), 2400);
     }
 
-    // 현재 선택된 주제 객체 가져오기
-    function getCurrentTopic() {
-      return TOPICS.find((t) => t.id === state.selectedTopicId) || TOPICS[0];
+    function renderTopic(index) {
+      currentTopicIndex = index;
+      const t = TOPICS[index];
+
+      document.querySelectorAll(".topic-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === index);
+      });
+
+      els.coreQuestion.textContent = t.question;
+
+      els.sceneTips.innerHTML = "";
+      t.scenes.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        els.sceneTips.appendChild(li);
+      });
+
+      els.keywordChips.innerHTML = "";
+      t.keywords.forEach(kw => {
+        const span = document.createElement("button");
+        span.type = "button";
+        span.className = "chip";
+        span.textContent = "# " + kw;
+        span.onclick = () => {
+          const cur = els.outlineStart.value.trim();
+          els.outlineStart.value = cur ? cur + " '" + kw + "'" : "'" + kw + "' ";
+          els.outlineStart.focus();
+          saveData();
+          showToast("핵심 단어 '" + kw + "'를 [처음] 칸에 넣었어요!");
+        };
+        els.keywordChips.appendChild(span);
+      });
+
+      els.starterList.innerHTML = "";
+      t.starters.forEach(st => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "starter-item";
+        btn.textContent = "💬 " + st;
+        btn.onclick = () => {
+          els.outlineStart.value = st + " ";
+          els.outlineStart.focus();
+          saveData();
+          showToast("[처음] 칸에 첫 문장을 넣었어요! 이어서 써 보세요.");
+        };
+        els.starterList.appendChild(btn);
+      });
+
+      saveData();
     }
 
-    // localStorage에 상태 저장
-    function saveToStorage() {
+    function updateCharCount() {
+      const len = els.essayBody.value.length;
+      els.charCount.textContent = `공백 포함 ${len}자`;
+    }
+
+    function saveData() {
+      const data = {
+        topicIndex: currentTopicIndex,
+        grade: els.grade.value,
+        classNum: els.classNum.value,
+        studentNum: els.studentNum.value,
+        studentName: els.studentName.value,
+        outlineStart: els.outlineStart.value,
+        outlineMiddle: els.outlineMiddle.value,
+        outlineEnd: els.outlineEnd.value,
+        essayTitle: els.essayTitle.value,
+        essayBody: els.essayBody.value
+      };
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         const now = new Date();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        const ss = String(now.getSeconds()).padStart(2, '0');
-        els.saveStatusText.textContent = `자동 저장됨 (${hh}:${mm}:${ss})`;
-      } catch (err) {
-        els.saveStatusText.textContent = '저장 공간 확인 필요';
-      }
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        els.saveStatus.textContent = `임시 저장됨 (${hh}:${mm})`;
+      } catch (e) {}
     }
 
-    // localStorage에서 상태 불러오기
-    function loadFromStorage() {
+    function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        state = {
-          ...structuredClone(defaultState),
-          ...parsed,
-          memos: {
-            ...structuredClone(defaultState.memos),
-            ...(parsed.memos || {}),
-          },
-        };
-      } catch (err) {
-        state = structuredClone(defaultState);
+        if (!raw) {
+          renderTopic(0);
+          return;
+        }
+        const data = JSON.parse(raw);
+        els.grade.value = data.grade || "5";
+        els.classNum.value = data.classNum || "";
+        els.studentNum.value = data.studentNum || "";
+        els.studentName.value = data.studentName || "";
+        els.outlineStart.value = data.outlineStart || "";
+        els.outlineMiddle.value = data.outlineMiddle || "";
+        els.outlineEnd.value = data.outlineEnd || "";
+        els.essayTitle.value = data.essayTitle || "";
+        els.essayBody.value = data.essayBody || "";
+        renderTopic(typeof data.topicIndex === "number" ? data.topicIndex : 0);
+        updateCharCount();
+      } catch (e) {
+        renderTopic(0);
       }
     }
 
-    // 주제 탭 렌더링
-    function renderTopicTabs() {
-      els.topicTabs.innerHTML = '';
-      TOPICS.forEach((topic) => {
-        const isSelected = topic.id === state.selectedTopicId;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('role', 'tab');
-        btn.setAttribute('aria-selected', String(isSelected));
-        btn.className = isSelected
-          ? 'text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50 shadow-xs transition cursor-pointer'
-          : 'text-left p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 transition cursor-pointer';
+    // 개요 -> 글쓰기 칸 옮기기
+    els.fillDraftBtn.addEventListener("click", () => {
+      const s = els.outlineStart.value.trim();
+      const m = els.outlineMiddle.value.trim();
+      const e = els.outlineEnd.value.trim();
 
-        btn.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
-              isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-700'
-            }">${topic.shortTitle} · ${topic.category}</span>
-            ${isSelected ? '<span class="text-xs font-extrabold text-indigo-700">선택됨</span>' : ''}
-          </div>
-          <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${topic.question}</p>
-        `;
-
-        btn.addEventListener('click', () => {
-          state.selectedTopicId = topic.id;
-          renderTopicSection();
-          renderOutlineCards();
-          saveToStorage();
-        });
-
-        els.topicTabs.appendChild(btn);
-      });
-    }
-
-    // 선택된 주제 배너 업데이트
-    function renderTopicSection() {
-      renderTopicTabs();
-      const topic = getCurrentTopic();
-      els.topicBadge.textContent = `${topic.shortTitle} · ${topic.category}`;
-      els.topicQuestion.textContent = topic.question;
-      els.topicDesc.textContent = topic.desc;
-    }
-
-    // 처음 - 가운데 - 끝 글감 카드 렌더링
-    function renderOutlineCards() {
-      const topic = getCurrentTopic();
-      const currentMemos = state.memos[topic.id] || { beginning: '', middle: '', ending: '' };
-      const stages = [
-        { key: 'beginning', data: topic.guides.beginning },
-        { key: 'middle', data: topic.guides.middle },
-        { key: 'ending', data: topic.guides.ending },
-      ];
-
-      els.outlineCards.innerHTML = '';
-
-      stages.forEach(({ key, data }) => {
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5';
-
-        const promptItems = data.prompts
-          .map((item) => `<li class="leading-relaxed">${escapeHtml(item)}</li>`)
-          .join('');
-
-        const textareaId = `memo-${topic.id}-${key}`;
-
-        card.innerHTML = `
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-            <div class="lg:col-span-5 space-y-2">
-              <h3 class="text-base sm:text-lg font-extrabold text-indigo-900">${escapeHtml(data.label)}</h3>
-              <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-600 space-y-1">
-                ${promptItems}
-              </ul>
-            </div>
-            <div class="lg:col-span-7">
-              <label for="${textareaId}" class="block text-xs font-bold text-slate-600 mb-1.5">
-                나의 글감 메모
-              </label>
-              <textarea
-                id="${textareaId}"
-                rows="4"
-                placeholder="${escapeHtml(data.placeholder)}"
-                class="w-full px-3.5 py-3 text-base leading-relaxed bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              >${escapeHtml(currentMemos[key] || '')}</textarea>
-            </div>
-          </div>
-        `;
-
-        const textarea = card.querySelector(`#${textareaId}`);
-        textarea.addEventListener('input', (e) => {
-          if (!state.memos[topic.id]) {
-            state.memos[topic.id] = { beginning: '', middle: '', ending: '' };
-          }
-          state.memos[topic.id][key] = e.target.value;
-          saveToStorage();
-        });
-
-        els.outlineCards.appendChild(card);
-      });
-    }
-
-    // HTML 특수문자 이스케이프
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // 글자 수 업데이트
-    function updateCharCount() {
-      const len = (els.essayBody.value || '').length;
-      els.charCount.textContent = `${len.toLocaleString()}자`;
-    }
-
-    // 글감 메모를 바탕으로 소감문 초안 자동 채우기
-    function fillDraftFromMemos() {
-      const topic = getCurrentTopic();
-      const memos = state.memos[topic.id] || {};
-      const parts = [memos.beginning, memos.middle, memos.ending]
-        .map((s) => (s || '').trim())
-        .filter(Boolean);
-
-      if (parts.length === 0) {
-        showBanner('먼저 [처음 – 가운데 – 끝] 메모 칸에 떠오른 생각을 적어 주세요!', 'warn');
+      if (!s && !m && !e) {
+        showToast("먼저 위 개요 표에 내용을 조금 적어 주세요!");
         return;
       }
 
-      const combined = parts.join('\n\n');
-      const existing = (els.essayBody.value || '').trim();
-
-      if (existing) {
-        els.essayBody.value = `${existing}\n\n${combined}`;
-      } else {
-        els.essayBody.value = combined;
+      if (els.essayBody.value.trim() && !confirm("아래 글쓰기 칸의 내용을 개요 내용으로 덮어쓸까요?")) {
+        return;
       }
 
-      if (!(els.essayTitle.value || '').trim()) {
-        els.essayTitle.value = `${topic.shortTitle} 소감: ${topic.category}에 대한 나의 생각`;
-        state.essayTitle = els.essayTitle.value;
-      }
-
-      state.essayBody = els.essayBody.value;
+      const paragraphs = [s, m, e].filter(Boolean).join("\n\n");
+      els.essayBody.value = paragraphs;
       updateCharCount();
-      saveToStorage();
-      showBanner('작성한 글감 메모를 소감문 본문에 이어 붙였습니다. 문장을 자연스럽게 다듬어 보세요!', 'success');
-    }
+      saveData();
+      els.essayBody.focus();
+      showToast("개요 내용을 아래 글쓰기 칸으로 옮겼어요! 자연스럽게 다듬어 보세요.");
+    });
 
-    // 제출용 텍스트 포맷 생성
-    function buildSubmissionText() {
-      const topic = getCurrentTopic();
-      const memos = state.memos[topic.id] || {};
-      const studentInfo = [
-        state.grade ? `${state.grade}학년` : '',
-        state.classNum ? `${state.classNum}반` : '',
-        state.number ? `${state.number}번` : '',
-        state.name ? state.name : '',
-      ]
-        .filter(Boolean)
-        .join(' ') || '미입력';
-
-      return [
-        '[초등 5학년 도덕 8단원 소감 쓰기]',
-        `작성자: ${studentInfo}`,
-        `선택 주제: ${topic.shortTitle} (${topic.category}) - ${topic.question}`,
-        '',
-        '<처음 - 가운데 - 끝 글감 메모>',
-        `- 처음: ${(memos.beginning || '').trim() || '(작성 없음)'}`,
-        `- 가운데: ${(memos.middle || '').trim() || '(작성 없음)'}`,
-        `- 끝: ${(memos.ending || '').trim() || '(작성 없음)'}`,
-        '',
-        `<글 제목> ${(state.essayTitle || '').trim() || '(제목 없음)'}`,
-        '<소감문 본문>',
-        (state.essayBody || '').trim() || '(본문 없음)',
-      ].join('\n');
-    }
-
-    // 클립보드 복사 함수 (execCommand 우선 활용 및 fallback 지원)
-    function copyTextToClipboard(text) {
-      try {
-        const tempTextarea = document.createElement('textarea');
-        tempTextarea.value = text;
-        tempTextarea.setAttribute('readonly', '');
-        tempTextarea.style.position = 'fixed';
-        tempTextarea.style.top = '-9999px';
-        tempTextarea.style.left = '-9999px';
-        document.body.appendChild(tempTextarea);
-        tempTextarea.select();
-        tempTextarea.setSelectionRange(0, tempTextarea.value.length);
-
-        const successful = document.execCommand('copy');
-        document.body.removeChild(tempTextarea);
-
-        if (successful) {
-          showBanner('전체 내용이 복사되었습니다! 패들렛, 클래스룸, 채팅방 등에 붙여넣어 제출하세요.', 'success');
+    // 줄바꿈 계산 유틸리티 (순수 Canvas 렌더링용)
+    function wrapTextLines(ctx, text, maxWidth) {
+      const result = [];
+      const rawLines = (text || "").split(/\r?\n/);
+      rawLines.forEach(rawLine => {
+        if (rawLine === "") {
+          result.push("");
           return;
         }
-      } catch (err) {
-        // fallback으로 진행
-      }
-
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard
-          .writeText(text)
-          .then(() => {
-            showBanner('전체 내용이 복사되었습니다! 패들렛, 클래스룸, 채팅방 등에 붙여넣어 제출하세요.', 'success');
-          })
-          .catch(() => {
-            showBanner('복사에 실패했습니다. 미리보기 창에서 내용을 직접 선택해 복사해 주세요.', 'warn');
-          });
-      } else {
-        showBanner('복사에 실패했습니다. 미리보기 창에서 내용을 직접 선택해 복사해 주세요.', 'warn');
-      }
-    }
-
-    // 미리보기 모달 열기
-    function openPreviewModal() {
-      const topic = getCurrentTopic();
-      const memos = state.memos[topic.id] || {};
-      const studentInfo = [
-        state.grade ? `${state.grade}학년` : '___학년',
-        state.classNum ? `${state.classNum}반` : '___반',
-        state.number ? `${state.number}번` : '___번',
-        state.name ? state.name : '________',
-      ].join(' ');
-
-      els.previewContent.innerHTML = `
-        <div class="max-w-3xl mx-auto rounded-2xl border-2 border-indigo-200 bg-white p-5 sm:p-7 shadow-sm space-y-5">
-          <div class="border-b-2 border-slate-800 pb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <p class="text-xs font-extrabold text-indigo-700">초등 5학년 도덕 8단원 | 8. 우리들의 인공지능 로봇 이야기</p>
-              <h4 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">연극 『R.U.R.』 × 영화 《아이로봇》 감상 소감</h4>
-            </div>
-            <p class="text-sm sm:text-base font-extrabold text-slate-800 bg-slate-100 px-3 py-1 rounded-lg">${escapeHtml(studentInfo)}</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
-            <p class="text-xs font-extrabold text-indigo-700">${escapeHtml(topic.shortTitle)} · ${escapeHtml(topic.category)}</p>
-            <p class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(topic.question)}</p>
-          </div>
-
-          <div>
-            <h5 class="text-sm font-extrabold text-slate-900 mb-2">1. 처음 – 가운데 – 끝 글감 메모</h5>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
-                <p class="font-extrabold text-indigo-800 mb-1">처음</p>
-                <p class="whitespace-pre-line text-slate-700 leading-relaxed">${escapeHtml((memos.beginning || '').trim() || '작성된 메모가 없습니다.')}</p>
-              </div>
-              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
-                <p class="font-extrabold text-indigo-800 mb-1">가운데</p>
-                <p class="whitespace-pre-line text-slate-700 leading-relaxed">${escapeHtml((memos.middle || '').trim() || '작성된 메모가 없습니다.')}</p>
-              </div>
-              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
-                <p class="font-extrabold text-indigo-800 mb-1">끝</p>
-                <p class="whitespace-pre-line text-slate-700 leading-relaxed">${escapeHtml((memos.ending || '').trim() || '작성된 메모가 없습니다.')}</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-4 sm:p-5 rounded-xl border border-slate-300 bg-white space-y-2.5">
-            <p class="text-base sm:text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2.5">
-              제목: ${escapeHtml((state.essayTitle || '').trim() || '제목 없음')}
-            </p>
-            <p class="text-base leading-8 whitespace-pre-line text-slate-800">
-              ${escapeHtml((state.essayBody || '').trim() || '작성된 소감문 본문이 없습니다.')}
-            </p>
-          </div>
-        </div>
-      `;
-
-      els.previewModal.classList.remove('hidden');
-    }
-
-    // 미리보기 모달 닫기
-    function closePreviewModal() {
-      els.previewModal.classList.add('hidden');
-    }
-
-    // 캔버스 줄바꿈 헬퍼 함수 (한글/영문/개행 모두 지원)
-    function wrapCanvasLines(ctx, text, maxWidth) {
-      const normalized = String(text || '').replace(/\r\n/g, '\n');
-      const paragraphs = normalized.split('\n');
-      const lines = [];
-
-      paragraphs.forEach((para) => {
-        if (para === '') {
-          lines.push('');
-          return;
-        }
-        let current = '';
-        for (const ch of para) {
+        let current = "";
+        for (let i = 0; i < rawLine.length; i++) {
+          const ch = rawLine[i];
           const test = current + ch;
-          if (ctx.measureText(test).width > maxWidth && current !== '') {
-            lines.push(current);
+          if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+            result.push(current);
             current = ch;
           } else {
             current = test;
           }
         }
-        if (current !== '') {
-          lines.push(current);
-        }
+        if (current) result.push(current);
       });
-
-      return lines.length ? lines : [''];
+      return result.length ? result : ["(작성된 내용이 없습니다)"];
     }
 
-    // 둥근 사각형 경로 생성 헬퍼
-    function roundRectPath(ctx, x, y, w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
+    function drawRoundRect(ctx, x, y, w, h, r, fill, stroke) {
       ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.arcTo(x + w, y, x + w, y + h, radius);
-      ctx.arcTo(x + w, y + h, x, y + h, radius);
-      ctx.arcTo(x, y + h, x, y, radius);
-      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
       ctx.closePath();
-    }
-
-    // 순수 HTML5 Canvas로 A4(1240x1754) 고해상도 PNG 그림 파일 생성 및 다운로드
-    function downloadWorksheetAsPng() {
-      try {
-        const topic = getCurrentTopic();
-        const memos = state.memos[topic.id] || {};
-        const studentInfo = [
-          state.grade ? `${state.grade}학년` : '___학년',
-          state.classNum ? `${state.classNum}반` : '___반',
-          state.number ? `${state.number}번` : '___번',
-          state.name ? state.name : '이름미입력',
-        ].join(' ');
-
-        const safeNamePart = (state.name || '학생')
-          .trim()
-          .replace(/[\\/:*?"<>|\s]+/g, '_');
-        const fileName = `5학년_도덕_소감문_${safeNamePart || '학생'}.png`;
-
-        // A4 비율(210mm x 297mm)에 맞춘 선명한 캔버스 해상도
-        const width = 1240;
-        const height = 1754;
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-
-        if (!ctx) {
-          showBanner('그림 파일을 만들 수 없는 브라우저 환경입니다. [작성 내용 복사하기]를 이용해 주세요.', 'warn');
-          return;
-        }
-
-        // 배경 및 외곽 리포트 카드
-        ctx.fillStyle = '#f1f5f9';
-        ctx.fillRect(0, 0, width, height);
-
-        const pad = 44;
-        const cardX = pad;
-        const cardY = pad;
-        const cardW = width - pad * 2;
-        const cardH = height - pad * 2;
-
-        ctx.fillStyle = '#ffffff';
-        roundRectPath(ctx, cardX, cardY, cardW, cardH, 24);
+      if (fill) {
+        ctx.fillStyle = fill;
         ctx.fill();
-
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 3;
-        roundRectPath(ctx, cardX, cardY, cardW, cardH, 24);
-        ctx.stroke();
-
-        // 상단 헤더 영역
-        let cursorY = cardY + 38;
-        const innerX = cardX + 42;
-        const innerW = cardW - 84;
-
-        ctx.fillStyle = '#4338ca';
-        ctx.font = '700 20px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        ctx.fillText('초등 5학년 도덕 8단원  |  8. 우리들의 인공지능 로봇 이야기', innerX, cursorY);
-
-        cursorY += 38;
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 32px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        ctx.fillText('연극 『R.U.R.』 × 영화 《아이로봇》 감상 소감문', innerX, cursorY);
-
-        // 학생 정보 뱃지(우측)
-        ctx.font = '700 21px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        const infoText = studentInfo;
-        const infoWidth = ctx.measureText(infoText).width + 32;
-        const infoBoxX = innerX + innerW - infoWidth;
-        const infoBoxY = cursorY - 28;
-        ctx.fillStyle = '#eef2ff';
-        roundRectPath(ctx, infoBoxX, infoBoxY, infoWidth, 42, 12);
-        ctx.fill();
-        ctx.fillStyle = '#1e1b4b';
-        ctx.fillText(infoText, infoBoxX + 16, infoBoxY + 28);
-
-        // 구분선
-        cursorY += 20;
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(innerX, cursorY);
-        ctx.lineTo(innerX + innerW, cursorY);
-        ctx.stroke();
-
-        // 선택 주제 박스
-        cursorY += 20;
-        const topicBoxH = 112;
-        ctx.fillStyle = '#eef2ff';
-        roundRectPath(ctx, innerX, cursorY, innerW, topicBoxH, 16);
-        ctx.fill();
-        ctx.strokeStyle = '#c7d2fe';
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
         ctx.lineWidth = 2;
-        roundRectPath(ctx, innerX, cursorY, innerW, topicBoxH, 16);
         ctx.stroke();
-
-        ctx.fillStyle = '#4338ca';
-        ctx.font = '800 18px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        ctx.fillText(`선택 주제 · ${topic.shortTitle} (${topic.category})`, innerX + 22, cursorY + 32);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 25px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        const qLines = wrapCanvasLines(ctx, topic.question, innerW - 44);
-        ctx.fillText(qLines[0] || '', innerX + 22, cursorY + 68);
-        if (qLines[1]) {
-          ctx.font = '700 22px "Noto Sans KR", "Malgun Gothic", sans-serif';
-          ctx.fillText(qLines[1], innerX + 22, cursorY + 98);
-        }
-
-        // 1단계: 처음 - 가운데 - 끝 글감 메모 영역
-        cursorY += topicBoxH + 28;
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 24px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        ctx.fillText('1. 처음 – 가운데 – 끝 글감 메모', innerX, cursorY);
-
-        cursorY += 16;
-        const stageList = [
-          { title: '처음 (동기 · 문제)', text: (memos.beginning || '').trim() || '작성된 메모가 없습니다.' },
-          { title: '가운데 (생각 펼치기)', text: (memos.middle || '').trim() || '작성된 메모가 없습니다.' },
-          { title: '끝 (마무리 · 다짐)', text: (memos.ending || '').trim() || '작성된 메모가 없습니다.' },
-        ];
-
-        const colGap = 16;
-        const colW = (innerW - colGap * 2) / 3;
-        const memoBoxH = 265;
-
-        stageList.forEach((st, idx) => {
-          const bx = innerX + idx * (colW + colGap);
-          ctx.fillStyle = '#f8fafc';
-          roundRectPath(ctx, bx, cursorY, colW, memoBoxH, 14);
-          ctx.fill();
-          ctx.strokeStyle = '#cbd5e1';
-          ctx.lineWidth = 2;
-          roundRectPath(ctx, bx, cursorY, colW, memoBoxH, 14);
-          ctx.stroke();
-
-          ctx.fillStyle = '#312e81';
-          ctx.font = '800 19px "Noto Sans KR", "Malgun Gothic", sans-serif';
-          ctx.fillText(st.title, bx + 16, cursorY + 32);
-
-          ctx.strokeStyle = '#e2e8f0';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(bx + 16, cursorY + 46);
-          ctx.lineTo(bx + colW - 16, cursorY + 46);
-          ctx.stroke();
-
-          ctx.fillStyle = '#334155';
-          ctx.font = '500 18px "Noto Sans KR", "Malgun Gothic", sans-serif';
-          const wrapped = wrapCanvasLines(ctx, st.text, colW - 32);
-          const lineH = 26;
-          const maxLines = Math.floor((memoBoxH - 64) / lineH);
-          wrapped.slice(0, maxLines).forEach((ln, lIdx) => {
-            ctx.fillText(ln, bx + 16, cursorY + 72 + lIdx * lineH);
-          });
-        });
-
-        // 2단계: 소감문 글쓰기 박스
-        cursorY += memoBoxH + 30;
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 24px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        ctx.fillText('2. 나의 생각과 소감문', innerX, cursorY);
-
-        cursorY += 16;
-        const essayBoxH = cardY + cardH - cursorY - 56;
-        ctx.fillStyle = '#ffffff';
-        roundRectPath(ctx, innerX, cursorY, innerW, essayBoxH, 16);
-        ctx.fill();
-        ctx.strokeStyle = '#94a3b8';
-        ctx.lineWidth = 2.5;
-        roundRectPath(ctx, innerX, cursorY, innerW, essayBoxH, 16);
-        ctx.stroke();
-
-        // 글 제목 행
-        const titleText = `제목 : ${(state.essayTitle || '').trim() || '제목 없음'}`;
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 24px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        const titleLines = wrapCanvasLines(ctx, titleText, innerW - 44);
-        ctx.fillText(titleLines[0] || '', innerX + 22, cursorY + 40);
-
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(innerX + 20, cursorY + 58);
-        ctx.lineTo(innerX + innerW - 20, cursorY + 58);
-        ctx.stroke();
-
-        // 소감문 본문 행
-        const bodyText = (state.essayBody || '').trim() || '작성된 소감문 본문이 없습니다.';
-        ctx.fillStyle = '#1e293b';
-        ctx.font = '500 22px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        const bodyLines = wrapCanvasLines(ctx, bodyText, innerW - 44);
-        const bodyLineH = 38;
-        const bodyStartY = cursorY + 96;
-        const maxBodyLines = Math.max(1, Math.floor((essayBoxH - 116) / bodyLineH));
-
-        bodyLines.slice(0, maxBodyLines).forEach((line, idx) => {
-          const ly = bodyStartY + idx * bodyLineH;
-          ctx.fillText(line, innerX + 22, ly);
-
-          // 은은한 노트 줄 안내선
-          ctx.strokeStyle = '#f1f5f9';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(innerX + 20, ly + 10);
-          ctx.lineTo(innerX + innerW - 20, ly + 10);
-          ctx.stroke();
-        });
-
-        // 하단 푸터
-        ctx.fillStyle = '#64748b';
-        ctx.font = '600 16px "Noto Sans KR", "Malgun Gothic", sans-serif';
-        ctx.fillText('초등 5학년 도덕 8단원 소감 쓰기 활동지', innerX, cardY + cardH - 18);
-
-        // PNG 데이터 URL로 다운로드 트리거
-        const dataUrl = canvas.toDataURL('image/png');
-        const link = document.createElement('a');
-        link.href = dataUrl;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        showBanner(`그림 파일(${fileName})을 저장했습니다! 다운로드 폴더나 갤러리에서 확인해 보세요.`, 'success');
-      } catch (err) {
-        showBanner('그림 파일 저장 중 문제가 발생했습니다. [미리보기]나 [작성 내용 복사하기]를 활용해 주세요.', 'warn');
       }
     }
 
-    // 초기화 처리 (2번 클릭 확인 방식)
-    function handleResetClick() {
-      if (!resetConfirmPending) {
-        resetConfirmPending = true;
-        els.resetBtn.textContent = '한 번 더 누르면 초기화';
-        showBanner('입력한 내용을 모두 지우려면 [한 번 더 누르면 초기화] 버튼을 다시 눌러 주세요.', 'warn');
+    function renderWorksheetToCanvas() {
+      const topic = TOPICS[currentTopicIndex];
+      const grade = els.grade.value.trim() || "5";
+      const classNum = els.classNum.value.trim() || " ";
+      const studentNum = els.studentNum.value.trim() || " ";
+      const studentName = els.studentName.value.trim() || "이름 없음";
+      const titleText = els.essayTitle.value.trim() || topic.title;
+      const bodyText = els.essayBody.value.trim() || [
+        els.outlineStart.value.trim(),
+        els.outlineMiddle.value.trim(),
+        els.outlineEnd.value.trim()
+      ].filter(Boolean).join("\n\n");
 
-        clearTimeout(resetConfirmTimer);
-        resetConfirmTimer = setTimeout(() => {
-          resetConfirmPending = false;
-          els.resetBtn.textContent = '초기화';
-        }, 4000);
-        return;
-      }
+      const width = 1000;
+      const padding = 50;
+      const innerWidth = width - padding * 2;
 
-      clearTimeout(resetConfirmTimer);
-      resetConfirmPending = false;
-      els.resetBtn.textContent = '초기화';
+      const tempCanvas = document.createElement("canvas");
+      const tCtx = tempCanvas.getContext("2d");
 
-      state = structuredClone(defaultState);
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (err) {
-        // ignore storage error
-      }
+      // 본문 줄 수 계산
+      tCtx.font = "400 23px 'Noto Sans KR', sans-serif";
+      const bodyLines = wrapTextLines(tCtx, bodyText, innerWidth - 64);
 
-      syncInputsFromState();
-      renderTopicSection();
-      renderOutlineCards();
-      updateCharCount();
-      els.saveStatusText.textContent = '초기화 완료';
-      showBanner('작성 내용이 초기화되었습니다.', 'info');
+      // 개요 요약 줄 수 계산
+      tCtx.font = "400 18px 'Noto Sans KR', sans-serif";
+      const sLines = wrapTextLines(tCtx, "[처음] " + (els.outlineStart.value.trim() || "-"), innerWidth - 52);
+      const mLines = wrapTextLines(tCtx, "[가운데] " + (els.outlineMiddle.value.trim() || "-"), innerWidth - 52);
+      const eLines = wrapTextLines(tCtx, "[끝] " + (els.outlineEnd.value.trim() || "-"), innerWidth - 52);
+
+      const outlineHeight = 64 + (sLines.length + mLines.length + eLines.length) * 27 + 28;
+      const bodyBoxHeight = Math.max(320, 95 + bodyLines.length * 38 + 40);
+      const totalHeight = 250 + outlineHeight + 24 + bodyBoxHeight + 70;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = totalHeight;
+      const ctx = canvas.getContext("2d");
+
+      // 배경
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(0, 0, width, totalHeight);
+
+      // 상단 헤더 카드
+      drawRoundRect(ctx, padding, 40, innerWidth, 130, 20, "#1e3a8a", null);
+      ctx.fillStyle = "#93c5fd";
+      ctx.font = "700 18px 'Noto Sans KR', sans-serif";
+      ctx.fillText("5학년 2학기 도덕 · 연극 《R.U.R.》 & 영화 《아이로봇》 글쓰기", padding + 30, 82);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 30px 'Noto Sans KR', sans-serif";
+      ctx.fillText(`${topic.unit} : ${topic.title}`, padding + 30, 128);
+
+      // 학번/이름 바
+      drawRoundRect(ctx, padding, 184, innerWidth, 52, 12, "#ffffff", "#cbd5e1");
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "700 20px 'Noto Sans KR', sans-serif";
+      const infoStr = `${grade}학년  ${classNum}반  ${studentNum}번   이름: ${studentName}`;
+      ctx.fillText(infoStr, padding + 26, 217);
+
+      // 개요 요약 박스
+      const outlineY = 252;
+      drawRoundRect(ctx, padding, outlineY, innerWidth, outlineHeight, 16, "#ffffff", "#cbd5e1");
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "800 20px 'Noto Sans KR', sans-serif";
+      ctx.fillText("📌 나의 [처음 - 가운데 - 끝] 개요 정리", padding + 26, outlineY + 38);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "400 18px 'Noto Sans KR', sans-serif";
+      let curY = outlineY + 72;
+      [...sLines, ...mLines, ...eLines].forEach(line => {
+        ctx.fillText(line, padding + 26, curY);
+        curY += 27;
+      });
+
+      // 본문 박스
+      const bodyY = outlineY + outlineHeight + 24;
+      drawRoundRect(ctx, padding, bodyY, innerWidth, bodyBoxHeight, 18, "#ffffff", "#93c5fd");
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "800 26px 'Noto Sans KR', sans-serif";
+      ctx.fillText("제목: " + titleText, padding + 32, bodyY + 48);
+
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padding + 32, bodyY + 68);
+      ctx.lineTo(padding + innerWidth - 32, bodyY + 68);
+      ctx.stroke();
+
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "400 23px 'Noto Sans KR', sans-serif";
+      let textY = bodyY + 110;
+      bodyLines.forEach(line => {
+        ctx.fillText(line, padding + 32, textY);
+        textY += 38;
+      });
+
+      // 하단 날짜 안내
+      const today = new Date();
+      const dateStr = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일 작성`;
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 17px 'Noto Sans KR', sans-serif";
+      ctx.fillText(dateStr, padding + 10, totalHeight - 28);
+
+      return canvas;
     }
 
-    // 상태 값을 입력 필드에 반영
-    function syncInputsFromState() {
-      els.grade.value = state.grade || '';
-      els.classNum.value = state.classNum || '';
-      els.number.value = state.number || '';
-      els.name.value = state.name || '';
-      els.essayTitle.value = state.essayTitle || '';
-      els.essayBody.value = state.essayBody || '';
+    function downloadImage() {
+      const name = (els.studentName.value.trim() || "학생").replace(/[\\/:*?"<>|]/g, "");
+      const grade = (els.grade.value.trim() || "5").replace(/[\\/:*?"<>|]/g, "");
+      const canvas = renderWorksheetToCanvas();
+      const dataUrl = canvas.toDataURL("image/png");
+
+      const link = document.createElement("a");
+      link.download = `${grade}학년_도덕_소감문_${name}.png`;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("그림 파일(.png)로 저장되었어요!");
     }
 
-    // 이벤트 리스너 등록
-    function bindEvents() {
-      const infoBindings = [
-        [els.grade, 'grade'],
-        [els.classNum, 'classNum'],
-        [els.number, 'number'],
-        [els.name, 'name'],
-        [els.essayTitle, 'essayTitle'],
-      ];
-
-      infoBindings.forEach(([inputEl, key]) => {
-        inputEl.addEventListener('input', (e) => {
-          state[key] = e.target.value;
-          saveToStorage();
-        });
-      });
-
-      els.essayBody.addEventListener('input', (e) => {
-        state.essayBody = e.target.value;
-        updateCharCount();
-        saveToStorage();
-      });
-
-      els.fillDraftBtn.addEventListener('click', fillDraftFromMemos);
-      els.resetBtn.addEventListener('click', handleResetClick);
-
-      els.copyAllBtn.addEventListener('click', () => {
-        copyTextToClipboard(buildSubmissionText());
-      });
-
-      els.modalCopyBtn.addEventListener('click', () => {
-        copyTextToClipboard(buildSubmissionText());
-      });
-
-      els.savePngBtn.addEventListener('click', downloadWorksheetAsPng);
-      els.modalSavePngBtn.addEventListener('click', downloadWorksheetAsPng);
-
-      els.previewBtn.addEventListener('click', openPreviewModal);
-      els.closePreviewBtn.addEventListener('click', closePreviewModal);
-
-      els.previewModal.addEventListener('click', (e) => {
-        if (e.target === els.previewModal) {
-          closePreviewModal();
-        }
-      });
-    }
-
-    // 앱 초기화 실행
-    document.addEventListener('DOMContentLoaded', () => {
-      loadFromStorage();
-      syncInputsFromState();
-      renderTopicSection();
-      renderOutlineCards();
-      updateCharCount();
-      bindEvents();
+    // 이벤트 연결
+    els.topicTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".topic-btn");
+      if (!btn) return;
+      renderTopic(Number(btn.dataset.topic));
     });
+
+    [els.grade, els.classNum, els.studentNum, els.studentName, els.outlineStart, els.outlineMiddle, els.outlineEnd, els.essayTitle, els.essayBody].forEach(el => {
+      el.addEventListener("input", () => {
+        updateCharCount();
+        saveData();
+      });
+    });
+
+    els.previewBtn.addEventListener("click", () => {
+      const canvas = renderWorksheetToCanvas();
+      els.previewImage.src = canvas.toDataURL("image/png");
+      els.previewModal.classList.add("open");
+    });
+
+    els.closeModalBtn.addEventListener("click", () => {
+      els.previewModal.classList.remove("open");
+    });
+
+    els.previewModal.addEventListener("click", (e) => {
+      if (e.target === els.previewModal) {
+        els.previewModal.classList.remove("open");
+      }
+    });
+
+    els.downloadBtn.addEventListener("click", downloadImage);
+    els.modalDownloadBtn.addEventListener("click", downloadImage);
+
+    els.resetBtn.addEventListener("click", () => {
+      if (!confirm("지금까지 쓴 내용을 모두 지우고 처음부터 다시 쓸까요?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      els.outlineStart.value = "";
+      els.outlineMiddle.value = "";
+      els.outlineEnd.value = "";
+      els.essayTitle.value = "";
+      els.essayBody.value = "";
+      updateCharCount();
+      saveData();
+      showToast("내용을 모두 비웠습니다.");
+    });
+
+    loadData();
   </script>
 </body>
 </html>
