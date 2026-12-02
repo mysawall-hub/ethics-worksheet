@@ -774,7 +774,7 @@
     ];
 
     let currentTopicIndex = 0;
-    const STORAGE_KEY = "grade5_ethics_sem2_worksheet_v2";
+    const STORAGE_KEY = "grade5_ethics_sem2_worksheet_v5";
 
     const els = {
       grade: document.getElementById("grade"),
@@ -979,6 +979,7 @@
       }
     }
 
+    // 그림 파일 저장용 Canvas (개요 내용 제외, 선택한 글쓰기 주제 카드 + 단원 핵심 단어 + 핵심 질문 포함)
     function renderWorksheetToCanvas() {
       const topic = TOPICS[currentTopicIndex];
       const grade = els.grade.value.trim() || "5";
@@ -986,11 +987,8 @@
       const studentNum = els.studentNum.value.trim() || " ";
       const studentName = els.studentName.value.trim() || "이름 없음";
       const titleText = els.essayTitle.value.trim() || topic.title;
-      const bodyText = els.essayBody.value.trim() || [
-        els.outlineStart.value.trim(),
-        els.outlineMiddle.value.trim(),
-        els.outlineEnd.value.trim()
-      ].filter(Boolean).join("\n\n");
+      const bodyText = els.essayBody.value.trim() || "(작성된 글 내용이 없습니다)";
+      const keywordsText = topic.keywords.map(k => "#" + k).join("  ");
 
       const width = 1000;
       const padding = 50;
@@ -999,19 +997,31 @@
       const tempCanvas = document.createElement("canvas");
       const tCtx = tempCanvas.getContext("2d");
 
+      // 글쓰기 주제 카드 줄 수 계산
+      tCtx.font = "800 24px 'Noto Sans KR', sans-serif";
+      const topicTitleLines = wrapTextLines(tCtx, `${topic.unit} · ${topic.title}`, innerWidth - 52);
+
+      tCtx.font = "700 18px 'Noto Sans KR', sans-serif";
+      const kwLines = wrapTextLines(tCtx, "단원 핵심 단어: " + keywordsText, innerWidth - 52);
+
+      tCtx.font = "500 19px 'Noto Sans KR', sans-serif";
+      const qLines = wrapTextLines(tCtx, "핵심 질문: " + topic.question, innerWidth - 52);
+
       // 본문 줄 수 계산
       tCtx.font = "400 23px 'Noto Sans KR', sans-serif";
       const bodyLines = wrapTextLines(tCtx, bodyText, innerWidth - 64);
 
-      // 개요 요약 줄 수 계산
-      tCtx.font = "400 18px 'Noto Sans KR', sans-serif";
-      const sLines = wrapTextLines(tCtx, "[처음] " + (els.outlineStart.value.trim() || "-"), innerWidth - 52);
-      const mLines = wrapTextLines(tCtx, "[가운데] " + (els.outlineMiddle.value.trim() || "-"), innerWidth - 52);
-      const eLines = wrapTextLines(tCtx, "[끝] " + (els.outlineEnd.value.trim() || "-"), innerWidth - 52);
+      const topicCardHeight =
+        46 +
+        topicTitleLines.length * 34 +
+        10 +
+        kwLines.length * 28 +
+        10 +
+        qLines.length * 29 +
+        22;
 
-      const outlineHeight = 64 + (sLines.length + mLines.length + eLines.length) * 27 + 28;
-      const bodyBoxHeight = Math.max(320, 95 + bodyLines.length * 38 + 40);
-      const totalHeight = 250 + outlineHeight + 24 + bodyBoxHeight + 70;
+      const bodyBoxHeight = Math.max(360, 95 + bodyLines.length * 38 + 40);
+      const totalHeight = 250 + topicCardHeight + 22 + bodyBoxHeight + 70;
 
       const canvas = document.createElement("canvas");
       canvas.width = width;
@@ -1030,7 +1040,7 @@
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "800 30px 'Noto Sans KR', sans-serif";
-      ctx.fillText(`${topic.unit} : ${topic.title}`, padding + 30, 128);
+      ctx.fillText("내 생각 글쓰기 제출물", padding + 30, 128);
 
       // 학번/이름 바
       drawRoundRect(ctx, padding, 184, innerWidth, 52, 12, "#ffffff", "#cbd5e1");
@@ -1039,24 +1049,41 @@
       const infoStr = `${grade}학년  ${classNum}반  ${studentNum}번   이름: ${studentName}`;
       ctx.fillText(infoStr, padding + 26, 217);
 
-      // 개요 요약 박스
-      const outlineY = 252;
-      drawRoundRect(ctx, padding, outlineY, innerWidth, outlineHeight, 16, "#ffffff", "#cbd5e1");
-      ctx.fillStyle = "#1d4ed8";
-      ctx.font = "800 20px 'Noto Sans KR', sans-serif";
-      ctx.fillText("📌 나의 [처음 - 가운데 - 끝] 개요 정리", padding + 26, outlineY + 38);
+      // 선택한 글쓰기 주제 카드 (주제명 + 단원 핵심 단어 + 핵심 질문)
+      const topicY = 252;
+      drawRoundRect(ctx, padding, topicY, innerWidth, topicCardHeight, 16, "#eff6ff", "#93c5fd");
 
-      ctx.fillStyle = "#334155";
-      ctx.font = "400 18px 'Noto Sans KR', sans-serif";
-      let curY = outlineY + 72;
-      [...sLines, ...mLines, ...eLines].forEach(line => {
-        ctx.fillText(line, padding + 26, curY);
-        curY += 27;
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "800 17px 'Noto Sans KR', sans-serif";
+      ctx.fillText("📌 선택한 글쓰기 주제", padding + 26, topicY + 32);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "800 24px 'Noto Sans KR', sans-serif";
+      let curTopicY = topicY + 66;
+      topicTitleLines.forEach(line => {
+        ctx.fillText(line, padding + 26, curTopicY);
+        curTopicY += 34;
+      });
+
+      curTopicY += 6;
+      ctx.fillStyle = "#1e40af";
+      ctx.font = "700 18px 'Noto Sans KR', sans-serif";
+      kwLines.forEach(line => {
+        ctx.fillText(line, padding + 26, curTopicY);
+        curTopicY += 28;
+      });
+
+      curTopicY += 8;
+      ctx.fillStyle = "#134e4a";
+      ctx.font = "500 19px 'Noto Sans KR', sans-serif";
+      qLines.forEach(line => {
+        ctx.fillText(line, padding + 26, curTopicY);
+        curTopicY += 29;
       });
 
       // 본문 박스
-      const bodyY = outlineY + outlineHeight + 24;
-      drawRoundRect(ctx, padding, bodyY, innerWidth, bodyBoxHeight, 18, "#ffffff", "#93c5fd");
+      const bodyY = topicY + topicCardHeight + 22;
+      drawRoundRect(ctx, padding, bodyY, innerWidth, bodyBoxHeight, 18, "#ffffff", "#cbd5e1");
 
       ctx.fillStyle = "#0f172a";
       ctx.font = "800 26px 'Noto Sans KR', sans-serif";
