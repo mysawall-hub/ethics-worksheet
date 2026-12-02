@@ -35,7 +35,7 @@
     }
 
     .container {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -142,7 +142,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     @media (max-width: 720px) {
@@ -155,7 +155,7 @@
       border: 2px solid #e2e8f0;
       background: #f8fafc;
       border-radius: 14px;
-      padding: 14px 14px;
+      padding: 14px;
       text-align: left;
       cursor: pointer;
       transition: all 0.2s;
@@ -202,98 +202,19 @@
       color: var(--muted);
     }
 
-    /* 선택된 주제 안내 박스 */
-    .guide-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .question-highlight {
-      background: #ffffff;
-      border-left: 5px solid var(--primary);
-      padding: 12px 15px;
-      border-radius: 10px;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #1e3a8a;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-    }
-
-    .tips-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 720px) {
-      .tips-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tip-panel {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-    }
-
-    .tip-panel h4 {
-      margin: 0 0 6px;
-      font-size: 0.92rem;
-      color: #0f766e;
-    }
-
-    .tip-panel ul {
-      margin: 0;
-      padding-left: 18px;
-      color: #334155;
-    }
-
-    .tip-panel li {
-      margin-bottom: 4px;
-    }
-
-    .keyword-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .chip {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .chip:hover {
-      background: #dbeafe;
-    }
-
+    /* 첫 문장 도우미 박스 */
     .starter-box {
       background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
     }
 
     .starter-box h4 {
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       color: #b45309;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
     }
 
     .starter-item {
@@ -303,9 +224,9 @@
       background: #ffffff;
       border: 1px solid #fcd34d;
       border-radius: 8px;
-      padding: 7px 11px;
+      padding: 8px 12px;
       margin-bottom: 6px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: #334155;
       cursor: pointer;
       transition: all 0.15s;
@@ -320,52 +241,148 @@
       border-color: #f59e0b;
     }
 
-    /* 개요 표 */
+    /* 개요 표 (좌: 힌트 / 우: 내 생각 쓰기) */
     .outline-table {
       width: 100%;
       border-collapse: collapse;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1.5px solid #cbd5e1;
+      table-layout: fixed;
     }
 
-    .outline-table th {
-      width: 145px;
-      background: #f1f5f9;
+    .outline-table thead th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 11px 14px;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+
+    .outline-table thead th:first-child {
+      width: 115px;
+      border-right: 1px solid #cbd5e1;
+    }
+
+    .outline-table thead th:nth-child(2) {
+      width: 42%;
+      border-right: 1px solid #cbd5e1;
+    }
+
+    .outline-table tbody th {
+      background: #f8fafc;
       color: #0f172a;
       font-weight: 800;
-      padding: 14px 12px;
+      padding: 14px 10px;
       text-align: center;
       border-bottom: 1px solid #cbd5e1;
       border-right: 1px solid #cbd5e1;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
+      vertical-align: middle;
     }
 
-    .outline-table td {
+    .outline-table tbody td.guide-col {
+      background: #f8fafc;
+      padding: 14px;
+      border-bottom: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+
+    .outline-table tbody td.write-col {
+      background: #ffffff;
       padding: 12px;
       border-bottom: 1px solid #cbd5e1;
-      background: #ffffff;
+      vertical-align: top;
     }
 
-    .outline-table tr:last-child th,
-    .outline-table tr:last-child td {
+    .outline-table tbody tr:last-child th,
+    .outline-table tbody tr:last-child td {
       border-bottom: none;
     }
 
-    @media (max-width: 640px) {
-      .outline-table, .outline-table tbody, .outline-table tr, .outline-table th, .outline-table td {
+    @media (max-width: 760px) {
+      .outline-table, .outline-table thead, .outline-table tbody, .outline-table tr, .outline-table th, .outline-table td {
         display: block;
-        width: 100%;
+        width: 100% !important;
       }
-      .outline-table th {
+      .outline-table thead {
+        display: none;
+      }
+      .outline-table tbody th {
         text-align: left;
         border-right: none;
-        padding: 10px 12px;
+        padding: 10px 14px;
+        background: #eff6ff;
+      }
+      .outline-table tbody td.guide-col {
+        border-right: none;
+        border-bottom: 1px dashed #cbd5e1;
+      }
+      .outline-table tbody td.write-col {
+        border-bottom: 2px solid #cbd5e1;
       }
     }
 
-    .cell-hint {
+    .guide-label {
+      font-weight: 800;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .inline-question {
+      background: #ffffff;
+      border-left: 4px solid #0f766e;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: #134e4a;
+      margin-bottom: 8px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .inline-scenes {
+      margin: 0;
+      padding-left: 16px;
+      color: #334155;
       font-size: 0.84rem;
+    }
+
+    .inline-scenes li {
+      margin-bottom: 5px;
+    }
+
+    .cell-hint {
+      font-size: 0.83rem;
       color: var(--muted);
       margin-bottom: 6px;
       font-weight: 600;
@@ -376,7 +393,7 @@
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.6;
       resize: vertical;
       transition: border-color 0.2s;
@@ -611,22 +628,9 @@
         </button>
       </div>
 
-      <div class="guide-box">
-        <div class="question-highlight" id="coreQuestion"></div>
-        <div class="tips-grid">
-          <div class="tip-panel">
-            <h4>🎬 글감으로 쓸 연극·영화 장면 힌트</h4>
-            <ul id="sceneTips"></ul>
-          </div>
-          <div class="tip-panel">
-            <h4>🔑 단원 속 추천 핵심 단어 (누르면 [처음] 칸에 들어가요)</h4>
-            <div class="keyword-chips" id="keywordChips"></div>
-          </div>
-        </div>
-        <div class="starter-box">
-          <h4>✏️ 첫 문장이 막막할 때 눌러 보세요 (누르면 [처음] 칸에 자동으로 들어가요)</h4>
-          <div id="starterList"></div>
-        </div>
+      <div class="starter-box">
+        <h4>✏️ 첫 문장이 막막할 때 눌러 보세요 (누르면 아래 [처음] 내 생각 칸에 자동으로 들어가요)</h4>
+        <div id="starterList"></div>
       </div>
     </div>
 
@@ -634,26 +638,49 @@
     <div class="card">
       <h2 class="section-title"><span class="step-badge">3단계</span> [처음 – 가운데 – 끝] 글의 개요 짜기</h2>
       <table class="outline-table">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>단원 힌트 및 생각 열기</th>
+            <th>내 생각 쓰기</th>
+          </tr>
+        </thead>
         <tbody>
           <tr>
-            <th>처음<br /><span style="font-size:0.8rem; color:#2563eb;">(단원 핵심 단어)</span></th>
-            <td>
-              <div class="cell-hint">선택한 단원과 관련된 핵심 단어를 넣고, 왜 중요한지 자연스럽게 첫 문장을 열어 보세요.</div>
-              <textarea id="outlineStart" rows="3" placeholder="예: 모든 사람이 행복하게 살아가기 위해 가장 먼저 지켜야 할 가치는 바로 '존중'입니다."></textarea>
+            <th>처음<br /><span style="font-size:0.78rem; color:#2563eb;">(단원 핵심 단어)</span></th>
+            <td class="guide-col">
+              <span class="guide-label" style="color:#1d4ed8;">🔑 단원 속 추천 핵심 단어 (누르면 들어가요)</span>
+              <div class="keyword-chips" id="keywordChips"></div>
+            </td>
+            <td class="write-col">
+              <div class="cell-hint">핵심 단어를 넣어 왜 중요한지 자연스럽게 첫 생각을 적어 보세요.</div>
+              <textarea id="outlineStart" rows="4" placeholder="예: 모든 사람이 행복하게 살아가기 위해 가장 먼저 지켜야 할 가치는 바로 '존중'입니다."></textarea>
             </td>
           </tr>
           <tr>
-            <th>가운데<br /><span style="font-size:0.8rem; color:#0f766e;">(연극·영화 장면)</span></th>
-            <td>
-              <div class="cell-hint">핵심 질문에 대한 내 생각을 적고, 연극 《R.U.R.》이나 영화 《아이로봇》 속 장면을 예로 들어 설명해 보세요.</div>
-              <textarea id="outlineMiddle" rows="4" placeholder="예: 연극 《R.U.R.》에서 사람들이 로봇을 고장 나면 버리는 물건처럼 함부로 대하는 장면을 보며..."></textarea>
+            <th>가운데<br /><span style="font-size:0.78rem; color:#0f766e;">(핵심 질문·장면)</span></th>
+            <td class="guide-col">
+              <span class="guide-label" style="color:#0f766e;">❓ 핵심 질문 &amp; 🎬 연극·영화 장면 힌트</span>
+              <div class="inline-question" id="coreQuestion"></div>
+              <ul class="inline-scenes" id="sceneTips"></ul>
+            </td>
+            <td class="write-col">
+              <div class="cell-hint">핵심 질문에 대한 내 생각을 적고, 연극 《R.U.R.》이나 영화 《아이로봇》 속 장면을 예로 들어 써 보세요.</div>
+              <textarea id="outlineMiddle" rows="6" placeholder="예: 연극 《R.U.R.》에서 사람들이 로봇을 고장 나면 버리는 물건처럼 함부로 대하는 장면을 보며..."></textarea>
             </td>
           </tr>
           <tr>
-            <th>끝<br /><span style="font-size:0.8rem; color:#b45309;">(깨달음과 다짐)</span></th>
-            <td>
-              <div class="cell-hint">작품을 통해 새롭게 깨달은 점과 앞으로 내가 생활 속에서 실천할 다짐을 적어 보세요.</div>
-              <textarea id="outlineEnd" rows="3" placeholder="예: 이번 활동으로 편리함보다 서로를 존중하는 마음이 더 중요하다는 것을 깨달았습니다. 앞으로 나는..."></textarea>
+            <th>끝<br /><span style="font-size:0.78rem; color:#b45309;">(깨달음과 다짐)</span></th>
+            <td class="guide-col">
+              <span class="guide-label" style="color:#b45309;">💡 마무리 생각 열기</span>
+              <div style="color:#334155; font-size:0.85rem;">
+                • 연극과 영화를 보며 <b>새롭게 깨달은 점</b>은 무엇인가요?<br />
+                • 오늘부터 우리 교실이나 생활 속에서 <b>실천할 다짐</b> 한 가지를 적어 보세요.
+              </div>
+            </td>
+            <td class="write-col">
+              <div class="cell-hint">깨달은 점과 앞으로 내가 실천할 다짐을 적어 보세요.</div>
+              <textarea id="outlineEnd" rows="4" placeholder="예: 이번 활동으로 편리함보다 서로를 존중하는 마음이 더 중요하다는 것을 깨달았습니다. 앞으로 나는..."></textarea>
             </td>
           </tr>
         </tbody>
@@ -702,7 +729,7 @@
       {
         unit: "주제 1 · 모두에게 인권을",
         title: "편리함 속에서 소중한 권리 지키기",
-        question: "핵심 질문: 우리가 더 편해지려고 누군가의 소중한 마음이나 권리를 함부로 대하고 있지는 않을까요? 꼭 지켜 주어야 할 '존중의 기준'은 무엇일까요?",
+        question: "우리가 더 편해지려고 누군가의 소중한 마음이나 권리를 함부로 대하고 있지는 않을까요? 꼭 지켜 주어야 할 '존중의 기준'은 무엇일까요?",
         scenes: [
           "연극 《R.U.R.》: 로봇을 고장 나면 버리는 물건처럼 함부로 부린 인간들의 모습과, 서로 마음을 나눈 프림스·헬레나",
           "영화 《아이로봇》: '많은 사람을 구하려고 몇 명은 희생해도 된다'고 판단한 VIKI와, 써니를 소중한 존재로 인정한 스프너 형사"
@@ -717,7 +744,7 @@
       {
         unit: "주제 2 · 공동체를 정의롭게",
         title: "모두가 안전한 우리 동네·사회 만들기",
-        question: "핵심 질문: 정해진 규칙을 무조건 따르기만 하는 것과, 진짜 '정의롭고 공정하게' 행동하는 것은 무엇이 다를까요? 모두가 안전하게 살려면 어떤 규칙이 필요할까요?",
+        question: "정해진 규칙을 무조건 따르기만 하는 것과, 진짜 '정의롭고 공정하게' 행동하는 것은 무엇이 다를까요? 모두가 안전하게 살려면 어떤 규칙이 필요할까요?",
         scenes: [
           "영화 《아이로봇》: 살 확률만 계산해 어린아이 대신 어른을 먼저 구한 로봇의 선택과, 진실을 밝히려 끝까지 행동한 스프너 형사",
           "연극 《R.U.R.》: 안전장치와 올바른 규칙 없이 이익과 명령만 강요하다가 결국 공동체 전체가 위험에 빠진 공장 모습"
@@ -732,7 +759,7 @@
       {
         unit: "주제 3 · 지구의 내일을 심은 우리",
         title: "편리한 기술과 건강한 지구 지키기",
-        question: "핵심 질문: 로봇과 AI가 많아져 생활이 편리해질수록, 우리 지구의 자연과 환경에는 어떤 일이 생길까요? 지구의 내일을 지키기 위해 우리는 무엇을 아끼고 조심해야 할까요?",
+        question: "로봇과 AI가 많아져 생활이 편리해질수록, 우리 지구의 자연과 환경에는 어떤 일이 생길까요? 지구의 내일을 지키기 위해 우리는 무엇을 아끼고 조심해야 할까요?",
         scenes: [
           "영화 《아이로봇》: 낡고 쓸모없어진 수많은 로봇이 산처럼 버려진 거대한 폐기장과 자원 소비의 그림자",
           "연극 《R.U.R.》: 끝없는 욕심으로 물건을 만들어 내다 자연과 삶의 본래 의미를 잃어버린 인간 사회"
@@ -747,7 +774,7 @@
     ];
 
     let currentTopicIndex = 0;
-    const STORAGE_KEY = "grade5_ethics_sem2_worksheet_v1";
+    const STORAGE_KEY = "grade5_ethics_sem2_worksheet_v2";
 
     const els = {
       grade: document.getElementById("grade"),
@@ -826,7 +853,7 @@
           els.outlineStart.value = st + " ";
           els.outlineStart.focus();
           saveData();
-          showToast("[처음] 칸에 첫 문장을 넣었어요! 이어서 써 보세요.");
+          showToast("[처음] 내 생각 칸에 첫 문장을 넣었어요! 이어서 써 보세요.");
         };
         els.starterList.appendChild(btn);
       });
